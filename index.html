@@ -7,50 +7,104 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<div class="logo">🎓 Smart <span>Placement Portal</span></div>
-<nav><a href="#jobs">Jobs</a><a href="#smart">Smart Check</a><a href="#company">Company</a><a href="#apply">Apply</a><button class="dark-btn" onclick="toggleDark()">🌙 Dark</button></nav>
-</header>
-<div class="hero">
-<h1>Find Your Dream Job! 💼</h1>
-<p>By Gangadevi Chakala | B.Tech CSE | Major Project</p>
-<p>Smart Resume Check + Job Matching + Apply - All in One Place!</p>
-<button onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">View Jobs →</button>
-</div>
-<div class="section"><div class="stats">
-<div class="stat"><h3>15+</h3><p>Companies</p></div>
-<div class="stat"><h3>120+</h3><p>Students Placed</p></div>
-<div class="stat"><h3>12 LPA</h3><p>Highest Package</p></div>
-<div class="stat"><h3>50+</h3><p>Open Jobs</p></div>
-</div></div>
-<div class="section" id="smart">
-<h2>✨ Smart Resume Check</h2><p class="sub">Nee details ivvu - Nee Resume Score + Best Job Match chupisthundi!</p>
-<div class="smart-box"><h3>🧠 Smart Score Calculator</h3>
-<input type="text" id="myName" placeholder="Your Name">
-<input type="number" id="myCgpa" placeholder="CGPA - Ex: 8.5" step="0.1">
-<input type="text" id="mySkills" placeholder="Your Skills - Ex: HTML, Python, SQL">
-<input type="number" id="myProjects" placeholder="No. of Projects - Ex: 6">
-<select id="myBranch"><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option></select>
-<button onclick="checkSmart()">Check My Score 🚀</button>
-<div id="smartResult"></div></div></div>
-<div class="section" id="jobs">
-<h2>🔥 Latest Jobs</h2><p class="sub">Search chesi, Filter chesi - Nee Job ni veluku!</p>
-<div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Search - Ex: Python, Java, Remote..." onkeyup="searchJobs()"></div>
-<div class="search-box"><button class="filter-btn active" onclick="setFilter('All',this)">All</button><button class="filter-btn" onclick="setFilter('Remote',this)">Remote</button><button class="filter-btn" onclick="setFilter('Hyderabad',this)">Hyderabad</button><button class="filter-btn" onclick="setFilter('Bangalore',this)">Bangalore</button></div>
-<div class="jobs" id="jobList"></div>
-<p id="noJob" style="text-align:center; display:none; font-weight:bold;">No Jobs Found! Vere word tho try chey ra!</p>
-</div>
-<div class="section" id="company">
-<h2>🏢 Company - Post A Job</h2><p class="sub">Company vallu ikkada kottha Job post cheyachu!</p>
-<div class="form-box"><input type="text" id="cName" placeholder="Company Name - Ex: TechSoft"><input type="text" id="cTitle" placeholder="Job Title - Ex: UI Designer"><input type="text" id="cPkg" placeholder="Package - Ex: 9 LPA"><input type="text" id="cLoc" placeholder="Location - Ex: Hyderabad / Remote"><button onclick="postJob()">Post Job 🚀</button><p id="cMsg" class="success"></p></div></div>
-<div class="section" id="apply">
-<h2>📝 Apply For Job</h2>
-<div class="form-box"><input type="text" id="sName" placeholder="Your Full Name"><input type="text" id="sBranch" placeholder="Branch - Ex: CSE"><select id="sJob"><option>Frontend Developer - TechSoft - 6 LPA</option><option>Python Developer - DataSoft - 8 LPA</option><option>Java Developer - CloudTech - 7 LPA</option><option>Full Stack Developer - WebWorld - 12 LPA</option></select><input type="text" id="sPhone" placeholder="Phone Number"><button onclick="applyJob()">Submit Application ✅</button><p id="msg" class="success"></p></div></div>
-<div class="section about">
-<h2>👩‍💻 About This Project</h2>
-<p>Smart Placement Portal is a Major Project by <b>Gangadevi Chakala</b>, B.Tech CSE Final Year Student. Students can check their Smart Score, search jobs, and apply. Companies can post new jobs. Built using HTML, CSS & JavaScript.</p>
-</div>
-<footer>© 2026 Gangadevi Chakala | Smart Placement Portal | Major Project<br><a href="https://github.com/Ganga34" target="_blank">GitHub</a> | <a href="https://www.linkedin.com/in/gangadevi-chakala-672683335" target="_blank">LinkedIn</a></footer>
+
+<nav>
+  <div class="logo">🎓 Smart <span>Placement Portal</span></div>
+  <div class="nav-links">
+    <a href="#jobs">Jobs</a>
+    <a href="#smart">Smart Check</a>
+    <a href="#company">Company</a>
+    <a href="#applyForm">Apply</a>
+    <button id="darkBtn">🌙 Dark</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Find Your Dream Job! 💼</h1>
+  <p>By Gangadevi Chakala | B.Tech CSE | Major Project</p>
+  <p class="hero-sub">Nee details ivvu - Nee Resume Score + Best Job Match chupisthundi!</p>
+  <a href="#jobs" class="hero-btn">View Jobs →</a>
+</section>
+
+<section class="stats">
+  <div class="stat-card blue"><h2>15+</h2><p>Companies</p></div>
+  <div class="stat-card green"><h2>120+</h2><p>Students Placed</p></div>
+  <div class="stat-card orange"><h2>12 LPA</h2><p>Highest Package</p></div>
+  <div class="stat-card pink"><h2>50+</h2><p>Open Jobs</p></div>
+</section>
+
+<section class="calc-box" id="smart">
+  <h2>🎯 Smart Score Calculator</h2>
+  <input type="text" id="userName" placeholder="Your Name">
+  <input type="text" id="userCgpa" placeholder="CGPA - Ex: 8.5">
+  <input type="text" id="userSkills" placeholder="Your Skills - Ex: HTML, Python, SQL">
+  <input type="number" id="userProjects" placeholder="No. of Projects - Ex: 6">
+  <select id="userBranch">
+    <option value="CSE">CSE</option>
+    <option value="ECE">ECE</option>
+    <option value="EEE">EEE</option>
+    <option value="MECH">MECH</option>
+    <option value="CIVIL">CIVIL</option>
+  </select>
+  <button onclick="checkScore()" class="score-btn">Check My Score →</button>
+  <div id="scoreResult"></div>
+</section>
+
+<section class="jobs-section" id="jobs">
+  <h2>🔥 Latest Jobs</h2>
+  <p class="sub">Search chesi, Filter chesi - Nee Job ni veluku!</p>
+  <input type="text" id="searchInput" placeholder="🔍 Search - Ex: Python, Java, Remote...">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterJobs('All',this)">All</button>
+    <button class="filter-btn" onclick="filterJobs('Remote',this)">Remote</button>
+    <button class="filter-btn" onclick="filterJobs('Hyderabad',this)">Hyderabad</button>
+    <button class="filter-btn" onclick="filterJobs('Bangalore',this)">Bangalore</button>
+  </div>
+  <div id="jobList" class="job-grid"></div>
+</section>
+
+<!-- COMPANY - 4 FIELDS - SKILLS LEDU -->
+<section class="company-box" id="company">
+  <h2>🏢 Company - Post A Job</h2>
+  <p class="sub">Company vallu ikkada kottha Job post cheyachu!</p>
+  <input type="text" id="jobCompany" placeholder="Company Name - Ex: TechSoft">
+  <input type="text" id="jobTitle" placeholder="Job Title - Ex: UI Designer">
+  <input type="text" id="jobPackage" placeholder="Package - Ex: 9 LPA">
+  <input type="text" id="jobLocation" placeholder="Location - Ex: Hyderabad / Remote">
+  <div class="btn-left"><button onclick="postJob()" class="post-btn">Post Job ✨</button></div>
+</section>
+
+<!-- APPLY -->
+<section class="apply-box" id="applyForm">
+  <h2>📝 Apply For Job</h2>
+  <input type="text" id="applyName" placeholder="Your Full Name">
+  <input type="text" id="applyBranch" placeholder="Branch - Ex: CSE">
+  <select id="applyJobSelect">
+    <option>Frontend Developer - TechSoft - 6 LPA</option>
+    <option>Python Developer - DataSoft - 8 LPA</option>
+    <option>Java Developer - CloudTech - 7 LPA</option>
+    <option>Full Stack Developer - WebWorld - 12 LPA</option>
+  </select>
+  <input type="text" id="applyPhone" placeholder="Phone Number">
+  <div class="btn-left"><button onclick="submitApplication()" class="submit-btn">Submit Application ✨</button></div>
+  <p id="applyResult"></p>
+</section>
+
+<section class="about">
+  <h2>👩‍💻 About This Project</h2>
+  <p><b>Smart Placement Portal</b> is a Major Project by <b>Gangadevi Chakala</b> - B.Tech CSE Final Year Student.</p>
+  <p>Students can check their Smart Score, search jobs, and apply. Companies can post new jobs. Built using HTML, CSS & JavaScript.</p>
+</section>
+
+<footer>
+  <p>© 2026 Gangadevi Chakala | Smart Placement Portal | Major Project</p>
+  <p>
+    <a href="https://github.com/Ganga34" target="_blank">GitHub</a> |
+    <a href="https://www.linkedin.com/in/gangadevi-chakala-672683335" target="_blank">LinkedIn</a> |
+    <a href="https://ganga34.github.io/my-portfolio/" target="_blank">My Portfolio</a>
+  </p>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>

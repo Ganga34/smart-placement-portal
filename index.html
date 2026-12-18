@@ -1,49 +1,91 @@
-let jobs=[
-{title:"Frontend Developer",company:"TechSoft Solutions",package:"6 LPA",location:"Hyderabad",type:"Full Time",skills:"HTML, CSS, React"},
-{title:"Python Developer",company:"DataSoft Pvt Ltd",package:"8 LPA",location:"Bangalore",type:"Full Time",skills:"Python, Django, SQL"},
-{title:"Java Developer",company:"CloudTech",package:"7 LPA",location:"Chennai",type:"Full Time",skills:"Java, Spring Boot"},
-{title:"Full Stack Developer",company:"WebWorks",package:"12 LPA",location:"Remote",type:"Remote",skills:"MERN, JavaScript"}
-];
-let filter="All";
-function renderJobs(){
-  let q=document.getElementById("search").value.toLowerCase();
-  let grid=document.getElementById("jobGrid");
-  let select=document.getElementById("aJob");
-  grid.innerHTML=""; select.innerHTML="";
-  jobs.forEach((job,i)=>{
-    select.innerHTML+=`<option>${job.title} - ${job.company} - ${job.package}</option>`;
-    let text=(job.title+job.company+job.location+job.skills).toLowerCase();
-    if((filter==="All"||job.location===filter||job.type===filter)&&text.includes(q)){
-      grid.innerHTML+=`<div class="job-card"><h3>${job.title}</h3><p>🏢 ${job.company}<br>💰 Package: ${job.package} &nbsp; 📍 ${job.location}<br>📅 Last Date: Jan 15, 2027<br>Skills: ${job.skills}</p><span class="tag">${job.type}</span><span class="tag">${job.package}</span><br><button class="apply-btn" onclick="selectJob(${i})">Apply Now</button></div>`;
-    }
-  });
-  if(grid.innerHTML==="") grid.innerHTML="<p>No jobs found. Try another search.</p>";
-}
-function setFilter(f){filter=f;renderJobs();}
-function selectJob(i){document.getElementById("aJob").selectedIndex=i;document.getElementById("apply").scrollIntoView({behavior:"smooth"});}
-function checkScore(){
-  let name=document.getElementById("sName").value||"Student";
-  let cgpa=parseFloat(document.getElementById("sCgpa").value)||0;
-  let skills=document.getElementById("sSkills").value.split(",").filter(s=>s.trim()).length;
-  let projects=parseInt(document.getElementById("sProjects").value)||0;
-  let score=Math.min(100,Math.round(cgpa*6+skills*6+projects*5));
-  document.getElementById("scoreResult").innerHTML=`Hello ${name}! Your Smart Score is ${score}/100<br>`+(score>=80?"Excellent! You are ready for top companies.":score>=60?"Good! Add more skills and projects to improve.":"Keep learning. Practice skills and build more projects.");
-}
-function postJob(){
-  let company=document.getElementById("cName").value.trim();
-  let title=document.getElementById("cTitle").value.trim();
-  if(!company||!title){alert("Please enter company name and job title.");return;}
-  jobs.unshift({title:title,company:company,package:document.getElementById("cPackage").value||"Not Mentioned",location:document.getElementById("cLocation").value||"Remote",type:"Full Time",skills:"New Job"});
-  renderJobs();alert("Job posted successfully!");
-  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
-}
-function applyJob(){
-  let name=document.getElementById("aName").value.trim();
-  if(!name){alert("Please enter your full name.");return;}
-  document.getElementById("applyResult").innerText="Application submitted successfully. All the best, "+name+"!";
-}
-function toggleDark(){
-  document.body.classList.toggle("dark");
-  document.getElementById("darkBtn").innerText=document.body.classList.contains("dark")?"☀️ Light":"🌙 Dark";
-}
-renderJobs();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Placement Portal - Gangadevi Chakala</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">🎓 Smart <span>Placement Portal</span></div>
+<nav>
+<a href="#jobs">Jobs</a>
+<a href="#smart">Smart Check</a>
+<a href="#company">Company</a>
+<a href="#apply">Apply</a>
+<button onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Find Your Dream Job! 🎯</h1>
+<p>By Gangadevi Chakala | B.Tech CSE | Major Project</p>
+<p>Enter your details and check your resume score and best job match.</p>
+<a href="#jobs" class="hero-btn">View Jobs →</a>
+</section>
+
+<section class="stats">
+<div class="stat"><h2>15+</h2><p>Companies</p></div>
+<div class="stat"><h2>120+</h2><p>Students Placed</p></div>
+<div class="stat"><h2>12 LPA</h2><p>Highest Package</p></div>
+<div class="stat"><h2>50+</h2><p>Open Jobs</p></div>
+</section>
+
+<section class="smart" id="smart">
+<h2>🎯 Smart Score Calculator</h2>
+<input id="sName" placeholder="Your Name">
+<input id="sCgpa" type="number" step="0.1" placeholder="CGPA - Example: 8.5">
+<input id="sSkills" placeholder="Your Skills - Example: HTML, Python, SQL">
+<input id="sProjects" type="number" placeholder="Number of Projects - Example: 5">
+<select id="sBranch">
+<option>CSE</option><option>ECE</option><option>EEE</option><option>IT</option><option>MECH</option>
+</select>
+<button onclick="checkScore()">Check My Score →</button>
+<p id="scoreResult"></p>
+</section>
+
+<section class="jobs" id="jobs">
+<h2>🔥 Latest Jobs</h2>
+<p class="sub">Search and filter jobs to find the best job for you.</p>
+<input id="search" oninput="renderJobs()" placeholder="Search - Example: Python, Java, Remote...">
+<div class="filters">
+<button onclick="setFilter('All')">All</button>
+<button onclick="setFilter('Remote')">Remote</button>
+<button onclick="setFilter('Hyderabad')">Hyderabad</button>
+<button onclick="setFilter('Bangalore')">Bangalore</button>
+</div>
+<div id="jobGrid" class="grid"></div>
+</section>
+
+<section class="box" id="company">
+<h2>🏢 Company - Post A Job</h2>
+<p>Companies can post a new job here.</p>
+<input id="cName" placeholder="Company Name - Example: TechSoft">
+<input id="cTitle" placeholder="Job Title - Example: UI/UX Designer">
+<input id="cPackage" placeholder="Package - Example: 5 LPA">
+<input id="cLocation" placeholder="Location - Example: Hyderabad / Remote">
+<button onclick="postJob()" class="pink-btn">Post Job →</button>
+</section>
+
+<section class="box" id="apply">
+<h2>📝 Apply For Job</h2>
+<input id="aName" placeholder="Your Full Name">
+<input id="aBranch" placeholder="Branch - Example: CSE">
+<select id="aJob"></select>
+<button onclick="applyJob()">Submit Application →</button>
+<p id="applyResult"></p>
+</section>
+
+<footer>
+<p>© 2026 Gangadevi Chakala | Smart Placement Portal</p>
+<p>
+<a href="https://github.com/Ganga34" target="_blank">GitHub</a> |
+<a href="https://www.linkedin.com/in/gangadevi-chakala-672683335" target="_blank">LinkedIn</a> |
+<a href="https://ganga34.github.io/my-portfolio/" target="_blank">My Portfolio</a>
+</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
